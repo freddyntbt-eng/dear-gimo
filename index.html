@@ -157,19 +157,19 @@
 <div id="ascii-wing-container"></div>
 
 <style>
-  /* Keeps the container fixed over your entire page without blocking clicks */
+ 
   #ascii-wing-container {
     position: fixed;
     top: 0;
     left: 0;
     width: 100vw;
     height: 100vh;
-    pointer-events: none; /* Allows visitors to click through to your site content */
+    pointer-events: none; 
     overflow: hidden;
     z-index: 9999;
   }
 
-  /* Style for individual falling wings */
+ 
   .ascii-wing {
     position: absolute;
     top: -50px;
@@ -177,12 +177,12 @@
     white-space: pre;
     user-select: none;
     opacity: 0.8;
-    color: #e0e0e0; /* Change color here (e.g., #ffb6c1 for pink) */
-    text-shadow: 0 0 5px rgba(255, 255, 255, 0.5); /* Soft glowing effect */
+    color: #e0e0e0; 
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.5); 
     animation: fall linear infinite;
   }
 
-  /* Keyframe animation for falling and swaying */
+  
   @keyframes fall {
     0% {
       transform: translateY(0) rotate(0deg) translateX(0);
@@ -205,12 +205,11 @@
   (function() {
     const container = document.getElementById('ascii-wing-container');
     
-    // You can add or swap out ASCII designs in this array!
+    
     const wingStyles = [
       "ʚɞ",
       "εïз",
       "ଘ(੭*ˊᵕˋ)੭*",
-      "翼",
       "o*::;;::*o"
     ];
 
@@ -218,29 +217,29 @@
       const wing = document.createElement('div');
       wing.className = 'ascii-wing';
       
-      // Pick a random wing style
+     
       wing.textContent = wingStyles[Math.floor(Math.random() * wingStyles.length)];
       
-      // Randomize horizontal starting position
+     
       wing.style.left = Math.random() * 100 + 'vw';
       
-      // Randomize font size (between 12px and 24px)
+      
       const size = Math.random() * 12 + 12;
       wing.style.fontSize = size + 'px';
       
-      // Randomize speed/duration (between 5 and 10 seconds)
+     
       const duration = Math.random() * 5 + 5;
       wing.style.animationDuration = duration + 's';
       
       container.appendChild(wing);
       
-      // Remove element after it falls off screen to keep performance snappy
+      
       setTimeout(() => {
         wing.remove();
       }, duration * 1000);
     }
 
-    // Spawn a new wing every 600ms
+    
     setInterval(createWing, 600);
   })();
 </script>
@@ -249,17 +248,17 @@
     }
   </script>
 </body>
-</<!-- Container where spawned popups will go -->
+</
 <div id="popup-container"></div>
 
 <style>
-  /* Base Retro Window Styling */
+  
   .retro-window {
     position: absolute;
     width: 260px;
     background-color: #c0c0c0;
     border: 2px solid;
-    border-color: #ffffff #808080 #808080 #ffffff; /* Classic 3D Bevel */
+    border-color: #ffffff #808080 #808080 #ffffff; 
     box-shadow: 2px 2px 0px #000000;
     font-family: "MS Sans Serif", "Courier New", monospace;
     font-size: 12px;
@@ -267,7 +266,7 @@
     user-select: none;
   }
 
-  /* Header Bar */
+  
   .retro-header {
     background-color: #000080;
     color: #ffffff;
@@ -285,7 +284,7 @@
     text-overflow: ellipsis;
   }
 
-  /* Close Button (Text Only) */
+  
   .retro-close-btn {
     background: #c0c0c0;
     border: 1px solid;
@@ -305,7 +304,7 @@
     border-color: #808080 #ffffff #ffffff #808080;
   }
 
-  /* Body Content */
+  
   .retro-body {
     padding: 12px 10px;
     color: #000000;
@@ -323,7 +322,7 @@
     gap: 8px;
   }
 
-  /* Retro Buttons */
+  
   .retro-btn {
     background-color: #c0c0c0;
     border: 2px solid;
@@ -340,13 +339,13 @@
 </style>
 
 <script>
-  // Array of titles for variety
+  
   const titles = [
     "System Error 404", "CRITICAL_ALERT.EXE", "Win32 Message", 
     "Unsaved Thoughts", "CyberSpace Warning", "Notice!", "dialup_modem.dll"
   ];
 
-  // Array of random weird text to display
+  
   const messages = [
     "okey dokey boomer.",
     "I always come back.",
@@ -354,20 +353,20 @@
     "I like toxic yaoi in an unhealthy amount",
     "Louise is my dog but we call her Lu",
     "I love Beewarizz, ew Cheesy",
-    "File 'cool_stuff.txt' was moved to the void."
+    "i have peer pressure."
   ];
 
-  // Global z-index tracker so clicked windows bring themselves to the front
+  
   let topZIndex = 10000;
 
   function createRandomPopup(x, y) {
     const container = document.getElementById("popup-container");
 
-    // Pick random text and titles
+    
     const randomTitle = titles[Math.floor(Math.random() * titles.length)];
     const randomMsg = messages[Math.floor(Math.random() * messages.length)];
 
-    // Build the HTML structure dynamically
+    
     const popup = document.createElement("div");
     popup.className = "retro-window";
     popup.style.zIndex = ++topZIndex;
@@ -388,7 +387,7 @@
 
     container.appendChild(popup);
 
-    // Adjust position near click, but keep inside the screen borders
+    
     const windowWidth = 260;
     const windowHeight = 150;
     
@@ -401,18 +400,18 @@
     popup.style.left = posX + "px";
     popup.style.top = posY + "px";
 
-    // Bring clicked window to top
+   
     popup.addEventListener("mousedown", () => {
       popup.style.zIndex = ++topZIndex;
     });
 
-    // Handle closing the specific window
+    
     const closeBtn = popup.querySelector(".retro-close-btn");
     const okBtn = popup.querySelector(".ok-btn");
     const cancelBtn = popup.querySelector(".cancel-btn");
 
     const removePopup = (e) => {
-      e.stopPropagation(); // Prevents spawning a NEW popup when clicking the close button
+      e.stopPropagation(); 
       popup.remove();
     };
 
@@ -420,13 +419,13 @@
     okBtn.addEventListener("click", removePopup);
     cancelBtn.addEventListener("click", removePopup);
 
-    // Make window draggable
+    
     const header = popup.querySelector(".retro-header");
     let isDragging = false;
     let offsetX = 0, offsetY = 0;
 
     header.addEventListener("mousedown", (e) => {
-      e.stopPropagation(); // Stop click from spawning another window while dragging
+      e.stopPropagation(); 
       isDragging = true;
       offsetX = e.clientX - popup.offsetLeft;
       offsetY = e.clientY - popup.offsetTop;
@@ -444,9 +443,9 @@
     });
   }
 
-  // Spawn a popup on EVERY click anywhere on the page
+  
   document.addEventListener("click", (e) => {
-    // Prevents spawning popups if clicking inside an existing retro window
+    
     if (e.target.closest(".retro-window")) return;
     
     createRandomPopup(e.clientX, e.clientY);
@@ -461,7 +460,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Feed the Jimmy</title>
   <style>
-    /* Pure Black Background with Vertical Scrolling Enabled */
+    
     html {
       background-color: #000000;
       scroll-behavior: smooth;
@@ -472,7 +471,7 @@
       font-family: "Courier New", Courier, monospace;
       margin: 0;
       padding: 0;
-      min-height: 200vh; /* Doubles page height to make the site scrollable */
+      min-height: 200vh; 
       width: 100vw;
       position: relative;
       overflow-x: hidden;
@@ -480,7 +479,7 @@
       user-select: none;
     }
 
-    /* Scroll Prompt Text at the Top */
+    
     .scroll-hint {
       color: #ffffff;
       text-align: center;
@@ -495,7 +494,7 @@
       to { opacity: 1; }
     }
 
-    /* Windows 95 Window Base Styling */
+    
     .window {
       position: absolute;
       background: #c0c0c0;
@@ -506,14 +505,14 @@
       z-index: 10;
     }
 
-    /* Anchored at the Very Bottom of the Scrollable Body */
+    
     .bottom-window {
       bottom: 40px;
       left: 50%;
       transform: translateX(-50%);
     }
 
-    /* Title Bar */
+    
     .title-bar {
       background: linear-gradient(90deg, #000080, #1084d0);
       color: white;
@@ -550,7 +549,7 @@
       gap: 10px;
     }
 
-    /* Retro Progress Bar */
+    
     .progress-box {
       width: 100%;
       background: #fff;
@@ -567,7 +566,7 @@
       transition: width 0.3s ease;
     }
 
-    /* Pet Display Area */
+    
     .pet-container {
       background: #000;
       padding: 8px;
@@ -587,7 +586,7 @@
       transition: transform 0.15s ease;
     }
 
-    /* Retro Buttons */
+    
     .retro-btn {
       background: #c0c0c0;
       border: 2px solid;
@@ -608,7 +607,7 @@
       padding: 8px 24px;
     }
 
-    /* Draggable RAM Items */
+    
     .food-item {
       padding: 4px 8px;
       background: #c0c0c0;
@@ -630,13 +629,13 @@
 </head>
 <body>
 
-  <!-- Top Page Content to Prompt Scrolling -->
+  
   <div class="scroll-hint">
     [ SCROLL DOWN TO FIND JIMMY ]<br><br>
     v
   </div>
 
-  <!-- Initial Launcher Window (Anchored at Bottom Center of full page height) -->
+ 
   <div class="window bottom-window" id="startWindow" style="width: 280px;">
     <div class="title-bar">
       <span>launcher.exe</span>
@@ -648,7 +647,7 @@
     </div>
   </div>
 
-  <!-- Main Game Window (Anchored at Bottom Center, Hidden Initially) -->
+ 
   <div class="window bottom-window" id="petWindow" style="width: 260px; display: none;">
     <div class="title-bar">
       <span>Feed the Jimmy.exe</span>
@@ -694,10 +693,10 @@
       "Chrome browser mode activated.",
       "Jimmy remembers who you are now.",
       "WARNING: DO NOT OVERFEED JIMMY.",
-      "Nom nom ram?"
+      "Nom nom i hate this so bad?"
     ];
 
-    // Web Audio Synthesizer
+    
     function playSound(type) {
       if (!audioCtx) {
         audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -747,7 +746,7 @@
       document.getElementById('petWindow').style.display = 'block';
       playSound('start');
 
-      // Hunger depletion loop
+      
       gameInterval = setInterval(() => {
         if (hunger > 0) {
           hunger -= 5;
@@ -759,9 +758,9 @@
             zeroHungerTimer = null;
           }
         } else {
-          // 10-second timer when Jimmy hits 0%
+         
           if (!zeroHungerTimer) {
-            statusText.innerText = "JIMMY IS AT 0%! FEED HIM IN 10s!";
+            statusText.innerText = "JIMMY IS AT 0%! FEED HIM IN 10s! pwease";
             playSound('error');
             zeroHungerTimer = setTimeout(() => {
               window.location.href = "https://www.youtube.com/watch?v=uBovUB0HTEg";
@@ -816,14 +815,14 @@
       }
     }
 
-    // Refusal popup
+   
     function spawnRefusalPopup() {
       playSound('error');
       const popup = document.createElement('div');
       popup.className = 'window';
       popup.style.width = '200px';
       
-      // Calculate position relative to current scroll viewport
+      
       const currentScroll = window.scrollY;
       popup.style.left = Math.random() * (window.innerWidth - 220) + 'px';
       popup.style.top = (currentScroll + Math.random() * (window.innerHeight - 200)) + 'px';
@@ -841,8 +840,8 @@
       document.body.appendChild(popup);
     }
 
-    // Interactive Drag-and-Drop RAM Spawner
-    const foods = ['8GB RAM', '16GB RAM', '32GB RAM', 'DDR4', 'DDR5'];
+    
+    const foods = ['self loating', 'peer pressure', 'AO3 smut', 'Toxic yaoi', 'DESMONDTHEMOONBEAR'];
 
     function spawnFood() {
       playSound('feed');
@@ -850,7 +849,7 @@
       food.className = 'food-item';
       food.innerText = foods[Math.floor(Math.random() * foods.length)];
 
-      // Spawns within current scroll view area
+     
       const currentScroll = window.scrollY;
       food.style.left = Math.random() * (window.innerWidth - 120) + 'px';
       food.style.top = (currentScroll + Math.random() * (window.innerHeight - 350)) + 'px';
@@ -918,10 +917,9 @@ HTML
     z-index: 9999;
   }
   
-  /* Makes the image larger */
+  
   .fixed-gif img {
-    width: 250px; /* Adjust this number to make it bigger or smaller */
-    height: auto;  /* Keeps the aspect ratio from stretching */
+    width: 250px; 
   }
 </style>
 <style>
@@ -929,7 +927,7 @@ HTML
     position: fixed;
     bottom: 10px;
     right: 10px;
-    z-index: 9999; /* Keeps it on top of other elements */
+    z-index: 9999; 
   }
 </style>
 
@@ -951,7 +949,7 @@ HTML
 </div>
 
 <style>
-  /* Fixed position at bottom left */
+ 
   .retro-window {
     position: fixed;
     bottom: 15px;
@@ -967,7 +965,7 @@ HTML
     z-index: 9999;
   }
 
-  /* Retro window header bar */
+ 
   .window-header {
     background: linear-gradient(90deg, #000080, #1084d0);
     color: white;
@@ -978,7 +976,7 @@ HTML
     font-weight: bold;
   }
 
-  /* Close button styling */
+ 
   .close-btn {
     background: #c0c0c0;
     border: 1px solid #ffffff;
@@ -997,7 +995,7 @@ HTML
     border-bottom-color: #ffffff;
   }
 
-  /* Content area */
+ 
   .window-body {
     padding: 10px;
     color: #000;
